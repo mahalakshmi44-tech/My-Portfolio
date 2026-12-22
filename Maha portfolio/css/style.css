@@ -9883,6 +9883,7 @@ p,span,li,a{
 /* ===== Mobile-Friendly & Responsive Fixes ===== */
 html, body {
     overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
 }
 
@@ -10062,9 +10063,13 @@ html, body {
 
 /* Tablet and below (<= 991.98px) */
 @media (max-width: 991.98px) {
-    .ftco-navbar-light {
+    .ftco-navbar-light,
+    .ftco-navbar-light.scrolled,
+    .ftco-navbar-light.scrolled.awake,
+    .ftco-navbar-light.scrolled.sleep {
         position: sticky;
         top: 0;
+        margin-top: 0 !important;
         z-index: 1030;
         padding: 10px 15px !important;
     }
@@ -10200,20 +10205,58 @@ html, body {
     }
 }
 
+/* Desktop About portrait clean aspect ratio framing */
+@media (min-width: 992px) {
+    .ftco-about .img-about {
+        align-items: center !important;
+        justify-content: center;
+        padding: 3rem 0;
+    }
+    .ftco-about .img-about .img {
+        width: 100%;
+        max-width: 400px;
+        height: 517px;
+        align-self: center !important;
+        border-radius: 16px;
+        background-color: #ffffff;
+        background-position: center top;
+        background-size: cover;
+        border: 2px solid rgba(6, 182, 212, 0.35);
+        box-shadow: 0 12px 32px rgba(6, 182, 212, 0.16);
+    }
+}
+
 /* Tablet About image keep clean aspect ratio instead of stretching */
 @media (min-width: 768px) and (max-width: 991.98px) {
     .ftco-about .img-about {
         align-items: flex-start !important;
+        justify-content: center;
         padding-top: 3rem;
     }
     .ftco-about .img-about .img {
+        width: 100%;
+        max-width: 340px;
         height: 440px;
         align-self: flex-start !important;
         border-radius: 14px;
+        background-color: #ffffff;
         background-position: center top;
         background-size: cover;
         border: 2px solid rgba(6, 182, 212, 0.35);
     }
+    .ftco-about ul.about-info li span {
+        width: auto;
+        flex: 1 1 auto;
+    }
+    .ftco-about ul.about-info li span:first-child {
+        width: 80px;
+        flex: 0 0 80px;
+    }
+}
+
+/* Offset anchor scroll position so sticky mobile navbar doesn't overlap section tops */
+section[id] {
+    scroll-margin-top: 72px;
 }
 
 /* Mobile phones (<= 767.98px) */
@@ -10244,9 +10287,10 @@ html, body {
     .ftco-about .img-about .img {
         width: 100%;
         max-width: 280px;
-        height: 340px;
+        height: 362px;
         margin: 0 auto;
         border-radius: 14px;
+        background-color: #ffffff;
         background-position: center top;
         background-size: cover;
         border: 2px solid rgba(6, 182, 212, 0.35);

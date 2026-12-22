@@ -14,10 +14,15 @@
 
 	var fullHeight = function() {
 
-		$('.js-fullheight').css('height', $(window).height());
-		$(window).resize(function(){
-			$('.js-fullheight').css('height', $(window).height());
-		});
+		var setHeight = function() {
+			if ($(window).width() >= 992) {
+				$('.js-fullheight').css('height', $(window).height());
+			} else {
+				$('.js-fullheight').css('height', '');
+			}
+		};
+		setHeight();
+		$(window).resize(setHeight);
 
 	};
 	fullHeight();
@@ -64,10 +69,16 @@
 		$(document).on('click', '#ftco-nav a[href^="#"]', function (event) {
 	    event.preventDefault();
 
-	    var href = $.attr(this, 'href');
+	    var target = $($.attr(this, 'href'));
+	    if (!target.length) return;
+
+	    if ($('.navbar-collapse').hasClass('show')) {
+	    	$('.navbar-collapse').collapse('hide');
+	    	$('.js-fh5co-nav-toggle').removeClass('active').attr('aria-expanded', 'false');
+	    }
 
 	    $('html, body').animate({
-	        scrollTop: $($.attr(this, 'href')).offset().top - 70
+	        scrollTop: target.offset().top - 70
 	    }, 500, function() {
 	    	// window.location.hash = href;
 	    });
